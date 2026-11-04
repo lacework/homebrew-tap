@@ -1,5 +1,5 @@
 class LaceworkCli < Formula
-  VERSION = "v2.23.1".freeze
+  VERSION = "v2.23.2".freeze
   desc "Lacework command-line interface helps to manage the Lacework platform"
   homepage "https://docs.lacework.com/cli"
   version VERSION
@@ -8,27 +8,27 @@ class LaceworkCli < Formula
   if OS.mac?
     if Hardware::CPU.arm?
       url "https://github.com/lacework/go-sdk/releases/download/#{VERSION}/lacework-cli-darwin-arm64.zip"
-      sha256 "5c4775483adb6918181002814163f803a6542307894a94dfa5d91d1dc66a27e4"
+      sha256 "028f8e16be7379b3a099dff3118db1991d847e4b4218e2bb383b4f99a4b360fb"
     else
       url "https://github.com/lacework/go-sdk/releases/download/#{VERSION}/lacework-cli-darwin-amd64.zip"
-      sha256 "bc0b06b340087d6fd3cbe9fa44d15045f60e194d57408938bd38f7caae86d535"
+      sha256 "d2f19f0917f828250eb566d7f73fd95fa5a0a00903a36e3499559c24db29c737"
     end
   end
   if OS.linux? && Hardware::CPU.intel? && !Hardware::CPU.is_64_bit?
     url "https://github.com/lacework/go-sdk/releases/download/#{VERSION}/lacework-cli-linux-386.tar.gz"
-    sha256 "b1d365478d00bc6b7c86f416f48b6f4355a274f6f86ccfc76d6a1f40622c8614"
+    sha256 "0d92b38a539072a66928e48e0305c8c3de6163c8e2fa5236ddcf925c606b1f12"
   end
   if OS.linux? && Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
     url "https://github.com/lacework/go-sdk/releases/download/#{VERSION}/lacework-cli-linux-amd64.tar.gz"
-    sha256 "7b8ad0802790740fe1c0fe7c9886e24c605b92929f43d8a382715b7ecf729a48"
+    sha256 "e70de28dcec60dd692735fea22172f731e0cc7d96cf54a93fd97a8bd6d53649b"
   end
   if OS.linux? && Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
     url "https://github.com/lacework/go-sdk/releases/download/#{VERSION}/lacework-cli-linux-arm.tar.gz"
-    sha256 "ff70c733c5b9e2879648cd06d4e2553078eed5763d81a35640d9f76e5343af25"
+    sha256 "14789c67ba01631f63c79258d4336c030cddfe8c5e9eab327bb1424ebf832806"
   end
   if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
     url "https://github.com/lacework/go-sdk/releases/download/#{VERSION}/lacework-cli-linux-arm64.tar.gz"
-    sha256 "9ba15cac937522a256a3223380bc9bc26b53f01ab77723af8aa5b2f539e403c5"
+    sha256 "957079f6daec125e5cfae584f5bfae74adf1d3c750bc525a5445b2c10b449fe7"
   end
 
   def install
